@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "MeduBot",
+    "slug": "medubot-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#1230a0"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.medubot.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#1230a0"
+      },
+      "package": "com.medubot.app",
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"]
+    },
+    "plugins": [
+      "expo-location"
+    ]
+  }
+}
