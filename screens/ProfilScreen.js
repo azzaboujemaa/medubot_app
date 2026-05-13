@@ -47,9 +47,9 @@ export default function ProfilScreen() {
   const [missionStart,   setMissionStart]   = useState('');
   const [saving,         setSaving]         = useState(false);
 
-  // ==========================
+ 
   // LOAD PROFILE + MISSION
-  // ==========================
+ 
   useEffect(() => {
     if (!user) return;
 
@@ -86,9 +86,9 @@ export default function ProfilScreen() {
     return () => unsubProfile();
   }, [user]);
 
-  // ==========================
+
   // CHANGER STATUT
-  // ==========================
+
  const handleStatusChange = (s) => {
   setMissionStatus(s);
   if (s === 'COMPLETED') {
@@ -119,10 +119,10 @@ export default function ProfilScreen() {
         status:  missionStatus,
         endDate: missionEndDate || null,
       });
-      Alert.alert('✅ Succès', 'Mission mise à jour !');
+      Alert.alert(' Succès', 'Mission mise à jour !');
     } catch (e) {
       console.error(e);
-      Alert.alert('❌ Erreur', 'Impossible de mettre à jour.');
+      Alert.alert(' Erreur', 'Impossible de mettre à jour.');
     } finally {
       setSaving(false);
     }
@@ -149,7 +149,7 @@ export default function ProfilScreen() {
     <SafeAreaView style={styles.safe} edges={['top']}>
 
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>👤 Profil</Text>
+        <Text style={styles.headerTitle}> Profil</Text>
       </View>
 
       <ScrollView
@@ -161,18 +161,18 @@ export default function ProfilScreen() {
         {/* ── CARTE PROFIL ── */}
         <View style={styles.profileCard}>
           <View style={styles.avatar}>
-            <Text style={{ fontSize: 32 }}>👩‍💻</Text>
+            <Text style={{ fontSize: 32 }}></Text>
           </View>
           <Text style={styles.profileName}>{profile.name || 'Utilisateur'}</Text>
           <Text style={styles.profileEmail}>{profile.email || ''}</Text>
           <View style={styles.roleBadge}>
-            <Text style={styles.roleText}>Opérateur MeduBot</Text>
+            <Text style={styles.roleText}>Technicien MeduBot</Text>
           </View>
         </View>
 
         {/* ── INFOS MISSION (lecture seule) ── */}
         <View style={styles.formCard}>
-          <Text style={styles.formTitle}>📋 Ma mission</Text>
+          <Text style={styles.formTitle}> Ma mission</Text>
 
           {missionDocId ? (
             <>
@@ -209,7 +209,7 @@ export default function ProfilScreen() {
         {/* ── MODIFIER STATUT ── */}
         {missionDocId ? (
           <View style={styles.formCard}>
-            <Text style={styles.formTitle}>⚙️ Modifier ma mission</Text>
+            <Text style={styles.formTitle}> Modifier ma mission</Text>
 
             {/* STATUT */}
             <Text style={styles.fieldLabel}>Statut</Text>
@@ -243,7 +243,7 @@ export default function ProfilScreen() {
             {missionStatus === 'COMPLETED' && (
               <View style={styles.endDateBox}>
                 <Text style={styles.fieldLabel}>Date de fin</Text>
-                <Text style={styles.endDateVal}>✅ {missionEndDate}</Text>
+                <Text style={styles.endDateVal}>{missionEndDate}</Text>
               </View>
             )}
 

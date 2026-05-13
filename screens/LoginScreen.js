@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-// 🔥 Firebase
+// Firebase
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../firebaseConfig';
 
@@ -34,7 +34,7 @@ export default function LoginScreen({ onLogin }) {
   const [loading, setLoading]   = useState(false);
   const [error, setError]       = useState('');
 
-  // 🔥 LOGIN FIREBASE
+  // LOGIN FIREBASE
   const handleLogin = async () => {
     if (!email.trim() || !password.trim()) {
       setError('Veuillez remplir tous les champs.');

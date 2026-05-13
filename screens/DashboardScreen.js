@@ -8,7 +8,6 @@ import MapView, { Marker } from 'react-native-maps';
 import { ref, onValue } from 'firebase/database';
 import { db, auth } from '../firebaseConfig';
 import axios from 'axios';
-import { useRobot } from '../context/RobotContext';
 import {
   getFirestore, doc, onSnapshot,
   collection, query, where
@@ -66,7 +65,7 @@ function statusLabel(s) {
 
 export default function DashboardScreen() {
 
-  const { selectedRobot, selectedBeach, setSelectedRobot, setSelectedBeach } = useRobot();
+  
 
   // SENSORS
   const [temperature, setTemperature] = useState(null);
@@ -107,9 +106,9 @@ export default function DashboardScreen() {
   const [now, setNow] = useState(new Date());
   const mapRef = useRef(null);
 
-  // ==========================
+  
   // MISSION TEMPS REEL
-  // ==========================
+  
   useEffect(() => {
     if (!auth.currentUser) return;
 
@@ -120,8 +119,7 @@ export default function DashboardScreen() {
       if (!snap.exists()) return;
       const empData = snap.data();
 
-      if (empData.robotId) setSelectedRobot({ id: empData.robotId, name: empData.robotId });
-      if (empData.zone)    setSelectedBeach({ id: empData.zone,    name: empData.zone    });
+      
 
       // Écouter mission active
       const q = query(
@@ -138,8 +136,7 @@ export default function DashboardScreen() {
           setMissionStartDate(md.startDate || '');
           setMissionEndDate(md.endDate     || '');
           setMissionStatus(md.status       || '');
-          if (md.robotId) setSelectedRobot({ id: md.robotId, name: md.robotId });
-          if (md.zone)    setSelectedBeach({ id: md.zone,    name: md.zone    });
+          
         } else {
           setHasMission(false);
         }
@@ -149,17 +146,17 @@ export default function DashboardScreen() {
     return () => unsubEmp();
   }, []);
 
-  // ==========================
+ 
   // HORLOGE
-  // ==========================
+ 
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 30000);
     return () => clearInterval(t);
   }, []);
 
-  // ==========================
+ 
   // CAPTEURS FIREBASE REALTIME
-  // ==========================
+ 
   useEffect(() => {
     const unsubTemp = onValue(ref(db, 'sensors/temperature'), (snap) => {
       const val = snap.val();
@@ -191,9 +188,9 @@ export default function DashboardScreen() {
     return () => { unsubTemp(); unsubTurb(); unsubGps(); };
   }, []);
 
-  // ==========================
+  
   // METEO
-  // ==========================
+  
   useEffect(() => {
     if (!botLocation.latitude) return;
     const fetchMeteo = async () => {
@@ -269,12 +266,12 @@ export default function DashboardScreen() {
 
     {/* NOM ROBOT */}
     <Text style={styles.botName}>
-      MeduBot {missionRobotId || selectedRobot?.name || '---'}
+      MeduBot {missionRobotId || '---'}
     </Text>
 
     {/* ZONE */}
     {missionZone ? (
-      <Text style={styles.botBeach}>🏖️ {missionZone}</Text>
+      <Text style={styles.botBeach}> {missionZone}</Text>
     ) : null}
 
     {/* MISSION DETAILS */}
@@ -297,8 +294,8 @@ export default function DashboardScreen() {
     )}
 
     {/* STATS */}
-    <Text style={[styles.botLabel, { marginTop: 8 }]}>⚖️ {POIDS_KG} kg collectés</Text>
-    <Text style={styles.botBold}>🪼 {NB_MEDUSES} méduses collectées</Text>
+    <Text style={[styles.botLabel, { marginTop: 8 }]}> {POIDS_KG} kg collectés</Text>
+    <Text style={styles.botBold}>{NB_MEDUSES} méduses collectées</Text>
 
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 }}>
       <View style={styles.gaugeBox}>
@@ -324,7 +321,7 @@ export default function DashboardScreen() {
         {/* ── CAPTEURS ── */}
         <View style={styles.row}>
           <View style={[styles.sensorCard, { flex: 1 }]}>
-            <Text style={styles.sensorLabel}>🌡️ Température eau</Text>
+            <Text style={styles.sensorLabel}> Température eau</Text>
             {temperature !== null ? (
               <Text style={[styles.sensorVal, { color: TEAL }]}>{temperature}</Text>
             ) : (
@@ -334,7 +331,7 @@ export default function DashboardScreen() {
           </View>
 
           <View style={[styles.sensorCard, { flex: 1 }]}>
-            <Text style={styles.sensorLabel}>💧 Turbidité</Text>
+            <Text style={styles.sensorLabel}>Turbidité</Text>
             {turbidite !== null ? (
               <>
                 <Text style={[styles.sensorVal, { color: turbiditeColor(turbStatus) }]}>
@@ -359,7 +356,7 @@ export default function DashboardScreen() {
         <View style={styles.weatherCard}>
           <View style={{ flex: 1 }}>
             <Text style={styles.cardTitle}>
-              🌤 Météo{meteoVille ? ` — ${meteoVille}` : ''}
+               Météo{meteoVille ? ` — ${meteoVille}` : ''}
             </Text>
             <Text style={styles.weatherTemp}>
               {meteoTemp !== null ? `${meteoTemp}°C` : '--°C'}
@@ -374,7 +371,7 @@ export default function DashboardScreen() {
         {/* ── CARTE GPS ── */}
         <View style={styles.mapCard}>
           <View style={styles.mapHeader}>
-            <Text style={styles.cardTitle}>📍 Localisation du MEDUBOT</Text>
+            <Text style={styles.cardTitle}>Localisation du MEDUBOT</Text>
           </View>
           {botAddress ? (
             <Text style={styles.mapAddress} numberOfLines={2}>{botAddress}</Text>

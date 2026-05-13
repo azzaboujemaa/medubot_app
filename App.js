@@ -4,6 +4,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { Text, View, ActivityIndicator } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { onAuthStateChanged } from 'firebase/auth';
 
 import { auth } from './firebaseConfig';
@@ -22,24 +23,34 @@ const BLUE_DARK   = '#0d1f7a';
 const BLUE_ACCENT = '#5b9dff';
 const WHITE_45    = 'rgba(255,255,255,0.45)';
 
-const TAB_ICONS = {
-  Dashboard:  '🤖',
-  'Caméra':   '📷',
-  Historique: '🕐',
-  Profil:     '👤',
-  Chat:       '💬',
-};
-
 function TabIcon({ name, focused }) {
-  const icon = TAB_ICONS[name] || '●';
+
+  const icons = {
+    Dashboard: 'hardware-chip',
+    Caméra: 'camera',
+    Historique: 'analytics',
+    Profil: 'person',
+    Chat: 'chatbubble-ellipses',
+  };
+
   return (
     <View style={{ alignItems: 'center' }}>
-      <Text style={{ fontSize: 22 }}>{icon}</Text>
+      <Ionicons
+        name={icons[name]}
+        size={22}
+        color={focused ? '#00D4FF' : 'gray'}
+      />
+
       {focused && (
-        <View style={{
-          width: 5, height: 5, borderRadius: 2.5,
-          backgroundColor: BLUE_ACCENT, marginTop: 2,
-        }} />
+        <View
+          style={{
+            width: 5,
+            height: 5,
+            borderRadius: 2.5,
+            backgroundColor: BLUE_ACCENT,
+            marginTop: 2,
+          }}
+        />
       )}
     </View>
   );
@@ -79,7 +90,7 @@ export default function App() {
   const [user,    setUser]    = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // ✅ Écoute Firebase Auth — détecte login/logout automatiquement
+  // Écoute Firebase Auth — détecte login/logout automatiquement
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       setUser(firebaseUser);

@@ -14,7 +14,7 @@ const firebaseConfig = {
 };
 
 
-// ✅ Init une seule fois — résout l'erreur duplicate-app
+//  Init une seule fois — résout l'erreur duplicate-app
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 
 export const db        = getDatabase(app);

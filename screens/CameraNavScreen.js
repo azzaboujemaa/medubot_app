@@ -14,9 +14,6 @@ import { WebView } from "react-native-webview";
 import * as ScreenOrientation from "expo-screen-orientation";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
 
-import mqtt from "mqtt/dist/mqtt";
-import "react-native-url-polyfill/auto";
-
 const { width } = Dimensions.get("window");
 
 const BLUE_ACCENT = "#5b9dff";
@@ -105,43 +102,8 @@ function RoundBtn({ label, icon, color, onPress }) {
 export default function CameraNavScreen() {
   const [motorOn, setMotorOn] = useState(false);
   const [direction, setDirection] = useState("Arrêt");
-  const [mqttConnected, setMqttConnected] = useState(false);
 
   const navigation = useNavigation();
-  const clientRef = useRef(null);
-
-  useEffect(() => {
-    const client = mqtt.connect("ws://broker.emqx.io:8083/mqtt", {
-      clientId: "mobile_robot_" + Math.random().toString(16).substring(2, 10),
-      reconnectPeriod: 1000,
-      connectTimeout: 5000,
-    });
-
-    client.on("connect", () => {
-      console.log("✅ MQTT connecté");
-      setMqttConnected(true);
-    });
-
-    client.on("reconnect", () => {
-      console.log("🔄 MQTT reconnexion...");
-    });
-
-    client.on("error", (err) => {
-      console.log("❌ MQTT erreur:", err);
-      setMqttConnected(false);
-    });
-
-    client.on("close", () => {
-      console.log("MQTT déconnecté");
-      setMqttConnected(false);
-    });
-
-    clientRef.current = client;
-
-    return () => {
-      client.end();
-    };
-  }, []);
 
   useFocusEffect(
     useCallback(() => {
@@ -157,74 +119,41 @@ export default function CameraNavScreen() {
     }, [])
   );
 
-  const sendCommand = (cmd, x = 0, y = 0) => {
-    if (!clientRef.current || !clientRef.current.connected) {
-      console.log("MQTT non connecté");
-      return;
-    }
-
-    const payload = {
-      deviceId: "ROBOT_01",
-      command: cmd,
-      x,
-      y,
-      timestamp: Date.now(),
-    };
-
-    clientRef.current.publish("robot/ctt/cmd", JSON.stringify(payload));
-    console.log("📤 MQTT envoyé:", payload);
-  };
-
   const handleMove = ({ x, y }) => {
     if (!motorOn) return;
 
-    let cmd = "STOP";
-
     if (Math.abs(x) < 0.2 && Math.abs(y) < 0.2) {
       setDirection("Arrêt");
-      sendCommand("STOP");
       return;
     }
 
     if (Math.abs(y) > Math.abs(x)) {
       if (y < 0) {
-        cmd = "FORWARD";
         setDirection("⬆ Avant");
       } else {
-        cmd = "BACKWARD";
         setDirection("⬇ Arrière");
       }
     } else {
       if (x < 0) {
-        cmd = "LEFT";
         setDirection("⬅ Gauche");
       } else {
-        cmd = "RIGHT";
         setDirection("➡ Droite");
       }
     }
-
-    sendCommand(cmd, x, y);
   };
 
   const handleRelease = () => {
     setDirection("Arrêt");
-    sendCommand("STOP");
   };
 
   const toggleMotor = () => {
-    setMotorOn((v) => {
-      const next = !v;
-      sendCommand(next ? "START" : "STOP");
-      return next;
-    });
+    setMotorOn((v) => !v);
   };
 
   const emergencyStop = () => {
     setMotorOn(false);
     setDirection("Arrêt");
-    sendCommand("EMERGENCY_STOP");
-    Alert.alert("⛔ STOP", "Robot arrêté !");
+    Alert.alert("STOP", "Robot arrêté !");
   };
 
   return (
@@ -244,10 +173,8 @@ export default function CameraNavScreen() {
               { backgroundColor: motorOn ? TEAL : RED },
             ]}
           />
-          <Text style={{ color: WHITE }}>{motorOn ? "Actif" : "Off"}</Text>
-
-          <Text style={{ color: mqttConnected ? TEAL : RED, marginLeft: 10 }}>
-            MQTT {mqttConnected ? "OK" : "OFF"}
+          <Text style={{ color: WHITE }}>
+            {motorOn ? "Actif" : "Off"}
           </Text>
         </View>
       </View>
@@ -269,7 +196,7 @@ export default function CameraNavScreen() {
         />
 
         <RoundBtn
-          icon="⛔"
+          icon="⚠"
           label="Emergency"
           color="rgba(255,0,0,0.6)"
           onPress={emergencyStop}

@@ -12,10 +12,10 @@
     "@react-navigation/bottom-tabs": "^6.5.20",
     "@react-navigation/native": "^6.1.17",
     "axios": "^1.15.2",
-    "expo": "~54.0.0",
+    "expo": "~54.0.34",
     "expo-location": "~19.0.8",
-    "expo-notifications": "~0.32.16",
-    "expo-screen-orientation": "~9.0.8",
+    "expo-notifications": "^0.32.17",
+    "expo-screen-orientation": "~9.0.9",
     "expo-status-bar": "~3.0.9",
     "firebase": "^12.12.1",
     "mqtt": "^5.15.1",
@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.24.0",
-    "babel-preset-expo": "^55.0.17"
+    "babel-preset-expo": "~54.0.10"
   },
   "private": true
 }

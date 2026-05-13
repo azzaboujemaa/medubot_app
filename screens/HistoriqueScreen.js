@@ -28,7 +28,7 @@ export default function HistoriqueScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>🕐 Historique</Text>
+        <Text style={styles.headerTitle}> Historique</Text>
       </View>
       <ScrollView
         style={styles.scroll}
@@ -54,7 +54,7 @@ export default function HistoriqueScreen() {
           <View key={i} style={styles.histCard}>
             <View style={styles.histLeft}>
               <Text style={styles.histDate}>{item.date}</Text>
-              <Text style={styles.histDetail}>🪼 {item.meduses} méduses · ⚖️ {item.kg} kg</Text>
+              <Text style={styles.histDetail}> {item.meduses} méduses ·  {item.kg} kg</Text>
             </View>
             <View
               style={[

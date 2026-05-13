@@ -31,7 +31,7 @@ export default function ChatScreen() {
 
   const user = auth.currentUser;
 
-  // ✅ fonction convId propre
+  //  fonction convId propre
   const getConvId = (uid1, uid2) => {
     return uid1 < uid2
       ? `${uid1}_${uid2}`
@@ -40,7 +40,7 @@ export default function ChatScreen() {
 
   const convId = user ? getConvId(adminId, user.uid) : null;
 
-  // 🔥 Écoute messages
+  //  Écoute messages
   useEffect(() => {
     if (!convId) return;
 
@@ -60,7 +60,7 @@ export default function ChatScreen() {
       setMessages(msgs);
       setLoading(false);
 
-      // ✅ marquer admin comme lus
+      //  marquer admin comme lus
       snap.docs.forEach(async (d) => {
         const data = d.data();
         if (data.senderRole === 'ADMIN' && !data.read) {
@@ -79,7 +79,7 @@ export default function ChatScreen() {
     return () => unsubscribe();
   }, [convId]);
 
-  // 🔥 envoyer message
+  //  envoyer message
   const sendMessage = async () => {
     if (!input.trim() || !convId || !user) return;
 
