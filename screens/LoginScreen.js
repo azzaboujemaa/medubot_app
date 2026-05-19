@@ -43,7 +43,7 @@ export default function LoginScreen({ onLogin }) {
 
     setError('');
     setLoading(true);
-
+ 
    try {
   await signInWithEmailAndPassword(auth, email, password);
   onLogin && onLogin(); // ← ajouter cette ligne
